@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keep noindex until the owner approves launch. publish.sh refuses to publish without it. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Tidewell Wellness Center | Sample wellness website by ClearpathUI</title>
+<meta name="description" content="Design concept for review. Not the official website.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Tidewell (fictional): deep sea teal, sand and terracotta. */
+:root{
+  --brand:#2c6e6f;        /* teal: buttons, links */
+  --brand-deep:#123b3d;   /* deep sea: dark sections, footer */
+  --tint:#eef0e9;         /* soft sand-sage panels */
+  --paper:#f9f8f4;        /* page */
+  --ink:#172322;
+  --muted:#56625f;
+  --line:#dfe3db;
+  --accent:#a75d36;       /* terracotta: labels, prices */
+  --accent-soft:#f5e5da;
+  --accent-ink:#7a4123;
+  --accent-light:#f0c3a0; /* labels on dark */
+  --on-dark:#d3e0dd;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Manrope",system-ui,sans-serif;
+  --gutter:clamp(16px,5vw,64px); --section:clamp(40px,5vw,72px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(40px,5.4vw,64px)}
+p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter)}
+section{padding-block:var(--section)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--brand);color:#fff;font:500 16px var(--sans);letter-spacing:.02em;text-decoration:none;border:1.5px solid var(--brand);cursor:pointer;transition:background .18s,color .18s,border-color .18s;text-align:center}
+.btn:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.light{background:#fff;color:var(--brand-deep);border-color:#fff}
+.btn.light:hover{background:var(--tint);border-color:var(--tint)}
+.btn.outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.outline-light:hover{background:rgba(255,255,255,.12)}
+
+.demo-banner{background:#7e2b45;color:#fff;font-size:13px;line-height:1.4;text-align:center;padding:8px 16px}
+.demo-banner b{display:inline-block;background:#fff;color:#7e2b45;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+.promo{background:var(--brand-deep);color:#fff;text-align:center;font-size:14px;padding:9px 16px}
+.promo b{color:var(--accent-light);font-weight:600}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo .wordmark{font:500 32px/1 var(--serif);color:var(--brand-deep);letter-spacing:-.01em}
+.logo small{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-top:5px}
+nav{display:flex;align-items:center;gap:28px}
+nav a:not(.btn){text-decoration:none;font-size:16px}
+nav a:not(.btn):hover{color:var(--brand);text-decoration:underline;text-underline-offset:6px}
+.menu-btn{display:none;flex:none;min-height:44px;padding:0 18px;background:none;border:1.5px solid var(--line);border-radius:999px;font:500 15px var(--sans);color:var(--ink);cursor:pointer}
+
+/* Hero: one full-bleed photo */
+.hero{position:relative;padding:0;min-height:min(760px,calc(100vh - 120px));display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--brand-deep)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,32,33,.82) 0%,rgba(10,32,33,.55) 45%,rgba(10,32,33,.05) 80%),linear-gradient(0deg,rgba(10,32,33,.5),transparent 45%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:clamp(56px,9vw,112px)}
+.hero .eyebrow{color:var(--accent-light)}
+h1{font-size:clamp(52px,7.4vw,104px);font-weight:500;max-width:9.5em}
+h1 em{font-style:italic;color:var(--accent-light)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:#eef0ea;max-width:30em;margin-top:24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+.trust{background:var(--tint);padding-block:26px}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trust li{font-size:15px;color:var(--muted);line-height:1.4}
+.trust b{display:block;color:var(--brand-deep);font:600 21px/1.2 var(--serif);margin-bottom:2px}
+
+/* Category cards */
+.head{max-width:740px;margin-bottom:44px}
+.head p:last-child{color:var(--muted);margin-top:16px;font-size:19px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat{all:unset;box-sizing:border-box;position:relative;display:block;border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--tint);color:#fff}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.04)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,32,33,.78),rgba(10,32,33,0) 60%)}
+.cat span{position:absolute;left:22px;right:22px;bottom:18px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cat strong{font:500 32px/1 var(--serif)}
+.cat em{font-style:normal;font-size:14px;letter-spacing:.04em;background:rgba(255,255,255,.92);color:var(--brand-deep);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.cat:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Price menu */
+.menu{background:#fff;border-block:1px solid var(--line)}
+.menu-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;position:sticky;top:84px;z-index:5;background:#fff;margin-inline:-2px}
+.tab{all:unset;box-sizing:border-box;flex:none;padding:11px 20px;border-radius:99px;border:1.5px solid var(--line);font:500 15px var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab:hover{border-color:var(--brand);color:var(--brand)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tab[aria-selected=true]{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.panel{margin-top:20px}
+.panel-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:36px}
+.panel-intro img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;background:var(--tint)}
+.panel-intro h3{font-size:clamp(38px,4.2vw,54px);color:var(--brand-deep)}
+.panel-intro p{color:var(--muted);margin-top:14px;font-size:18px}
+.panel-intro .call{display:inline-block;margin-top:16px;font-weight:500;color:var(--brand);text-underline-offset:4px;padding-block:6px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:6px 24px;padding:22px 0;border-top:1px solid var(--line)}
+.item h4{margin:0;font:600 24px/1.15 var(--serif);color:var(--brand-deep)}
+.item p{grid-column:1/-1;color:var(--muted);font-size:15.5px;line-height:1.55}
+.prices{display:grid;align-content:start;gap:2px;justify-items:end;text-align:right;min-width:8.5em}
+.prices div{display:flex;gap:10px;align-items:baseline;white-space:nowrap}
+.prices span{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.prices b{font:600 22px/1.2 var(--serif);color:var(--accent)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tier{border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;background:var(--paper)}
+.tier.feature{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+.tier .len{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tier.feature .len{color:var(--accent-light)}
+.tier h4{margin:10px 0 0;font:600 30px/1.1 var(--serif)}
+.tier .amt{font:600 46px/1 var(--serif);margin-top:14px;color:var(--accent)}
+.tier.feature .amt{color:var(--accent-light)}
+.tier .plus{margin-top:18px;font-size:14px;font-weight:600;color:var(--brand)}
+.tier.feature .plus{color:var(--accent-light)}
+.tier ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--muted)}
+.tier.feature ul{color:var(--on-dark)}
+.tier li{margin-bottom:4px}
+.extras{margin-top:36px;background:var(--tint);border-radius:18px;padding:clamp(22px,3vw,36px)}
+.extras h4{margin:0 0 16px;font:600 26px var(--serif);color:var(--brand-deep)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chips div{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:10px;padding:12px 14px;font-size:15px}
+.chips b{font-weight:600;color:var(--accent)}
+.book-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.book-row p{color:var(--muted);font-size:15px;max-width:38em}
+
+/* Philosophy */
+.why{background:var(--brand-deep);color:#fff}
+.why-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.why .eyebrow{color:var(--accent-light)}
+.why-intro{color:var(--on-dark);margin-top:20px;font-size:18px}
+.why-intro+.why-intro{margin-top:14px}
+.why img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-top:36px}
+.points{list-style:none;margin:0;padding:0}
+.points li{padding:24px 0;border-top:1px solid rgba(255,255,255,.2)}
+.points h3{font-size:clamp(28px,2.6vw,34px)}
+.points p{color:var(--on-dark);margin-top:6px;max-width:34em}
+
+/* Shop */
+.shop-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.shop-grid>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;background:var(--tint)}
+.brands{display:grid;gap:18px;margin-top:28px}
+.brand{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff}
+.brand small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.brand h3{font-size:30px;margin-top:6px;color:var(--brand-deep)}
+.brand p{color:var(--muted);margin-top:8px}
+.brand a{display:inline-block;margin-top:10px;padding-block:6px;color:var(--brand);font-weight:500;text-underline-offset:4px}
+
+/* Reviews */
+.reviews{background:var(--tint)}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;border-radius:99px;padding:8px 18px;font-size:15px}
+.rating b{color:var(--accent);letter-spacing:.1em}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+blockquote{margin:0;background:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column}
+blockquote p{font:500 22px/1.35 var(--serif);color:var(--brand-deep)}
+blockquote footer{margin-top:auto;padding-top:18px;font-size:14.5px;color:var(--muted)}
+blockquote footer b{color:var(--ink);font-weight:500}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:600 23px/1.25 var(--serif);color:var(--brand-deep)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 var(--sans);color:var(--accent);flex:none}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 22px;color:var(--muted);max-width:42em}
+
+/* Visit */
+.visit{background:var(--tint)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.info{margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.info dt{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.info dd{margin:4px 0 0;font-size:18px}
+.info a{display:inline-block;padding-block:6px;text-underline-offset:3px}
+.small{font-size:15px;color:var(--muted);margin-top:22px;max-width:34em}
+form{background:#fff;border-radius:20px;padding:clamp(24px,4vw,44px)}
+form h3{font-size:34px;color:var(--brand-deep);margin-bottom:6px}
+form>p{color:var(--muted);margin-bottom:22px}
+label{display:block;font-size:15px;font-weight:500;margin-bottom:16px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid color-mix(in srgb,var(--muted) 45%,#fff);border-radius:10px;font:400 16px var(--sans);color:var(--ink);background:#fff}
+input:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+textarea{min-height:120px;resize:vertical}
+.privacy{font-size:14px;color:var(--muted);margin-top:14px}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-size:15px;font-weight:500}
+
+.site-foot{background:var(--brand-deep);color:var(--on-dark);padding-block:44px;font-size:15px}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center}
+.foot-row .wordmark{font:500 28px var(--serif);color:#fff}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{color:#fff;text-underline-offset:3px;padding:10px 0}
+.credit{font-size:13px;margin-top:10px;opacity:.8}
+.demo-note{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600;color:#fff}
+
+.mobile-cta{display:none}
+
+/* Tidewell additions */
+.head{margin-bottom:32px}
+.why .head p.why-intro{color:var(--on-dark)}
+.why .tiers{margin-top:8px}
+.why .tier{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+.why .tier .len{color:var(--accent-light)}
+.why .tier h4{color:#fff}
+.why .tier .amt{color:#fff}
+.why .tier .amt small{font:500 15px var(--sans);color:var(--on-dark)}
+.why .tier .plus{color:var(--accent-light)}
+.why .tier ul{color:var(--on-dark);margin-bottom:24px}
+.why .tier .btn{margin-top:auto}
+.why .tier .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.why .tier .btn.ghost:hover{background:rgba(255,255,255,.1)}
+.why .tier.feature{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.why .tier.feature h4{color:var(--brand-deep)}
+.why .tier.feature .len,.why .tier.feature .plus,.why .tier.feature .amt{color:var(--accent)}
+.why .tier.feature .amt small,.why .tier.feature ul{color:var(--muted)}
+.why .tier.feature .btn.light{background:var(--brand);border-color:var(--brand);color:#fff}
+.why .tier.feature .btn.light:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
+a.cat{text-decoration:none}
+.cat span{flex-wrap:wrap;row-gap:8px}
+.cat strong{font-size:clamp(25px,2.5vw,32px)}
+.steps{gap:14px}
+.steps .brand{padding:20px 22px}
+.steps .brand h3{font-size:24px;margin-top:4px}
+.credit a{color:#fff}
+#first-visit .shop-grid>img{height:auto;aspect-ratio:4/5;object-position:50% 40%}
+@media (max-width:980px){#first-visit .shop-grid>img{aspect-ratio:16/9}}
+@media (max-width:980px){
+  html{scroll-padding-top:76px}
+  .bar{height:70px}
+  .logo .wordmark{font-size:28px}
+  .tabs{top:70px}
+  .menu-btn{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:6px var(--gutter) 16px}
+  nav.open{display:flex}
+  nav a:not(.btn){padding:13px 0;font-size:18px}
+  nav .btn{margin-top:8px}
+  .hero{min-height:620px}
+  .hero::after{background:linear-gradient(0deg,rgba(10,32,33,.9) 0%,rgba(10,32,33,.72) 55%,rgba(10,32,33,.4) 100%)}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .cats{grid-template-columns:1fr 1fr}
+  .panel-intro,.why-grid,.shop-grid,.faq-grid,.visit-grid{grid-template-columns:1fr}
+  .list{grid-template-columns:1fr}
+  .tiers{grid-template-columns:1fr}
+  .chips{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr 1fr}
+  .shop-grid>img{aspect-ratio:16/9}
+  body{padding-bottom:72px}
+  .mobile-cta{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px;background:var(--paper);border-top:1px solid var(--line)}
+  .mobile-cta .btn{padding:0 10px}
+}
+@media (max-width:600px){
+  .cats{grid-template-columns:1fr}
+  .cat{aspect-ratio:16/9}
+  .quotes{grid-template-columns:1fr}
+  .chips{gap:8px}
+  .chips div{padding:10px;font-size:14px}
+  .extras{padding:18px 14px}
+  .info{grid-template-columns:1fr}
+  .actions .btn{width:100%}
+  .trust ul{gap:18px 16px}
+  .item h4{font-size:22px}
+  .prices{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<script>
+/* SAMPLE SITE: Tidewell Wellness Center is a FICTIONAL business made by ClearpathUI to show
+   design work. Every name, phone number, address, price and review is made up. Phone numbers
+   use the 555-01xx range reserved for fiction; the email uses example.com.
+   Photos: free Unsplash stock (Unsplash License). */
+const SITE = {
+  name:       'Tidewell Wellness Center',
+  phone:      '(954) 555-0164',
+  email:      'hello@example.com',
+  address:    '450 Sample Way, Suite 2',
+  city:       'Fort Lauderdale, FL 33301',
+  hours: [['Monday to Friday', '7:00 AM to 9:00 PM'], ['Saturday and Sunday', '8:00 AM to 6:00 PM']],
+  bookingUrl: '#contact',        // sample site: a real build links to the center's booking system
+};
+const U = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
+</script>
+</head>
+<body>
+<div class="demo-banner" role="note"><b>Demo only</b> Sample website by ClearpathUI. Tidewell Wellness Center is a fictional business: names, contact details, prices and reviews are made up, and photos are stock.</div>
+<div class="promo"><b>New here?</b> Your first infrared sauna or float session is half price.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Tidewell Wellness Center home"><span class="wordmark">Tidewell</span><small>Wellness Center</small></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#menu">Services &amp; prices</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#first-visit">First visit</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#visit">Visit</a>
+      <a class="btn" data-link="book">Book a session</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img id="hero-img" alt="A bright, airy studio with tall windows, plants and floor cushions" width="1600" height="1067" fetchpriority="high">
+    <div class="wrap">
+      <p class="eyebrow">Massage &middot; Sauna &middot; Float &middot; Yoga</p>
+      <h1>Rest, recover and <em>reset.</em></h1>
+      <p class="lede">Massage, infrared sauna, cold plunge, float therapy and small yoga classes, all under one calm roof.</p>
+      <div class="actions">
+        <a class="btn light" data-link="book">Book a session</a>
+        <a class="btn outline-light" href="#menu">See services &amp; prices</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="At a glance">
+    <div class="wrap"><ul>
+      <li><b>Six ways to unwind</b>From massage to float therapy</li>
+      <li><b>Memberships</b>From $99 a month</li>
+      <li><b>Private suites</b>Sauna and float rooms for one or two</li>
+      <li><b>Open 7 days</b>Early mornings and evenings</li>
+    </ul></div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we offer</p>
+        <h2>Find your way to feel better.</h2>
+        <p>Choose a category to see every session and price.</p>
+      </div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-top">
+        <div>
+          <p class="eyebrow">Services &amp; prices</p>
+          <h2>The full menu.</h2>
+        </div>
+        <a class="btn" data-link="book">Book a session</a>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Service categories"></div>
+      <div class="panel" role="tabpanel" tabindex="0" id="panel"></div>
+      <div class="book-row">
+        <p>First-time guests get half off their first infrared sauna or float session. Please give 24 hours' notice to cancel or reschedule.</p>
+        <a class="btn" data-link="book">Book a session</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="memberships">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Memberships</p>
+        <h2>Make feeling good a habit.</h2>
+        <p class="why-intro">Members visit more often and pay less for every session. Change or cancel with 30 days' notice.</p>
+      </div>
+      <div class="tiers" id="tiers"></div>
+    </div>
+  </section>
+
+  <section id="first-visit">
+    <div class="wrap shop-grid">
+      <img id="visit-img" loading="lazy" alt="A small amber bottle of massage oil held in a hand" width="900" height="900">
+      <div>
+        <p class="eyebrow">Your first visit</p>
+        <h2>Simple from the moment you arrive.</h2>
+        <div class="brands steps">
+          <div class="brand"><small>Step 1</small><h3>Book online or call</h3><p>Pick a session and a time that suits you. Not sure where to start? Call and we'll help you choose.</p></div>
+          <div class="brand"><small>Step 2</small><h3>Arrive 10 minutes early</h3><p>Fill in a short wellness form, change in our private suites, and enjoy tea in the lounge.</p></div>
+          <div class="brand"><small>Step 3</small><h3>Relax, then rest</h3><p>After your session, take your time in the lounge. Towels, robes and showers are all provided.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">Guest stories</p>
+      <h2>What our guests say.</h2>
+      <p class="rating"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b> Sample reviews written for this demo</p>
+      <div class="quotes">
+        <blockquote><p>&ldquo;Placeholder review: the contrast circuit is now my favorite part of the week. Sauna, plunge, repeat.&rdquo;</p><footer><b>Sample guest</b> &middot; Sample review</footer></blockquote>
+        <blockquote><p>&ldquo;Placeholder review: my first float was so quiet and calm. The team walked me through every step.&rdquo;</p><footer><b>Sample guest</b> &middot; Sample review</footer></blockquote>
+        <blockquote><p>&ldquo;Placeholder review: a beautiful space, small yoga classes and the best massage I've had in years.&rdquo;</p><footer><b>Sample guest</b> &middot; Sample review</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">Common questions</p>
+        <h2>Good to know.</h2>
+      </div>
+      <div>
+        <details><summary>What should I bring?</summary><p>Just yourself. Towels, robes, slippers and toiletries are provided. For yoga, bring your own mat or borrow one of ours.</p></details>
+        <details><summary>Is cold plunge or sauna right for me?</summary><p>If you're pregnant, have a heart condition or have any other health concerns, please check with your doctor before using the sauna, cold plunge or float tank. Our team is happy to answer questions.</p></details>
+        <details><summary>Can I come with a friend?</summary><p>Yes. Our sauna and float suites fit two, and couples massage is available in our shared treatment room.</p></details>
+        <details><summary>How do memberships work?</summary><p>Choose a plan, and your sessions renew each month. Unused sessions roll over for one month. Change or cancel with 30 days' notice.</p></details>
+        <details><summary>Do you sell gift cards?</summary><p>Yes, for any amount or any session. Buy them at the front desk or ask us to email one.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Visit us</p>
+        <h2>Your calm place in the city.</h2>
+        <dl class="info">
+          <div><dt>Address</dt><dd><span data-fill="address"></span><br><span data-fill="city"></span></dd></div>
+          <div><dt>Hours</dt><dd id="hours"></dd></div>
+          <div><dt>Phone</dt><dd><a data-link="tel" data-fill="phone"></a></dd></div>
+          <div><dt>Email</dt><dd><a data-link="email" data-fill="email"></a></dd></div>
+        </dl>
+        <p class="small">A made-up address for this sample site. Free parking in the lot behind the building.</p>
+        <div class="actions">
+          <a class="btn" data-link="book">Book a session</a>
+        </div>
+      </div>
+      <form id="contact" novalidate>
+        <h3>Ask us anything</h3>
+        <p>Not sure which session is right for you? Send a question.</p>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        <label>How can we help?<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="privacy">This is a design concept. Messages are not sent anywhere.</p>
+        <div class="status" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="wordmark">Tidewell</span>
+      <div class="foot-links">
+        <a href="#menu">Services &amp; prices</a><a href="#memberships">Memberships</a><a href="#faq">FAQ</a><a href="#visit">Visit</a><a href="privacy.html">Privacy</a><a data-link="book">Book</a>
+      </div>
+    </div>
+    <p class="credit">&copy; <span id="year"></span> <span data-fill="name"></span> (fictional business). Photos from Unsplash. Sample site <a href="https://www.clearpathui.com/" target="_blank" rel="noopener">designed by ClearpathUI</a>.</p>
+    <!-- Required on every demo until the owner approves launch. publish.sh checks for this exact text. -->
+    <p class="demo-note">Design concept for review. Not the official website.</p>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn ghost" data-link="tel">Call</a>
+  <a class="btn" data-link="book">Book a session</a>
+</div>
+
+<script>
+/* Sample prices for this demo. p = [label, price] rows; label '' when there is a single price.
+   card = photo on the category card, img = photo inside the price tab (Unsplash ids). */
+const MENU = [
+  { id:'massage', tab:'Massage', from:'$60', card:'1775133262667-316bd4d9e5b5', img:'1544161515-4ab6ce6db874',
+    alt:'A therapist gives a client a relaxing back massage',
+    title:'Massage & bodywork',
+    intro:'Your therapist tailors every massage to you, from gentle and calming to firm and focused.',
+    items:[
+      ['Swedish Massage','Long, flowing strokes for full-body relaxation.',[['60 min','$95'],['90 min','$135']]],
+      ['Deep Tissue Massage','Slower, firmer pressure for areas that hold tension.',[['60 min','$110'],['90 min','$150']]],
+      ['Hot Stone Massage','Warm, smooth stones paired with massage to help you unwind.',[['75 min','$130']]],
+      ['Prenatal Massage','A comfortable side-lying massage for the second and third trimester.',[['60 min','$105']]],
+      ['Couples Massage','Two therapists, side by side in our shared treatment room.',[['60 min','$190']]],
+      ['Chair Massage','A quick neck, shoulder and back reset.',[['20 min','$60']]],
+    ],
+    extras:{title:'Massage add-ons', rows:[['Aromatherapy','$10'],['Hot towels','$10'],['Scalp massage','$15'],['Extra 30 min','$45']]} },
+
+  { id:'sauna', tab:'Infrared sauna', from:'$40', card:'1759216852906-1bd15c147f82', img:'1757940113920-69e3686438d3',
+    alt:'A warm wooden sauna with benches',
+    title:'Infrared sauna',
+    intro:'A gentle, warm heat in a private cedar suite for one or two, with a shower and fresh towels.',
+    items:[
+      ['Sauna Session','Private suite for one.',[['40 min','$40']]],
+      ['Sauna for Two','Share the suite with a friend.',[['40 min','$60']]],
+      ['Sauna 10-Pack','Use within six months.',[['10 sessions','$320']]],
+    ] },
+
+  { id:'plunge', tab:'Cold plunge', from:'$25', card:'1765814734934-9dd0d18509b4', img:'1713270232602-bf8dc038d91c',
+    alt:'A metal cold plunge tub filled with water',
+    title:'Cold plunge & contrast',
+    intro:'A short, cold dip on its own, or paired with the sauna in our most popular contrast circuit.',
+    items:[
+      ['Cold Plunge','Guided cold plunge with towels and a warm-up area.',[['15 min','$25']]],
+      ['Contrast Circuit','Sauna and cold plunge in rounds, at your own pace.',[['60 min','$55']]],
+      ['Contrast for Two','The full circuit, shared with a friend.',[['60 min','$90']]],
+    ] },
+
+  { id:'float', tab:'Float therapy', from:'$79', card:'1605158743762-f887b36eef11', img:'1605158743762-f887b36eef11',
+    alt:'A softly lit float pod in a dark, quiet room',
+    title:'Float therapy',
+    intro:'Float effortlessly in warm, salt-rich water in a quiet, private room. Lights and music are up to you.',
+    items:[
+      ['Single Float','A first float or a regular reset.',[['60 min','$79'],['90 min','$99']]],
+      ['Float 3-Pack','Use within three months.',[['3 floats','$210']]],
+    ] },
+
+  { id:'yoga', tab:'Yoga & breathwork', from:'$25', card:'1787647089633-37e49ee2e054', img:'1588286840104-8957b019727f',
+    alt:'A woman in a calm yoga pose on a mat',
+    title:'Yoga & breathwork',
+    intro:'Small classes of no more than 12, for every level. Mats and props are provided.',
+    items:[
+      ['Drop-in Class','Flow, restorative or gentle yoga.',[['60 min','$25']]],
+      ['10-Class Pass','Use within four months.',[['10 classes','$200']]],
+      ['Breathwork Workshop','A guided group session to slow down and breathe.',[['75 min','$40']]],
+      ['Private Session','One-on-one yoga or breathwork.',[['60 min','$95']]],
+    ] },
+];
+
+/* Monthly plans, shown in the Memberships section. Sample prices. */
+const TIERS = [
+  ['Essential','$99','a month',['One 60-min massage or float','Member price on everything else','10% off gift cards']],
+  ['Restore','$179','a month',['Two 60-min massages or floats','Four sauna or plunge sessions','Member price on everything else']],
+  ['Unlimited','$249','a month',['Unlimited sauna, plunge and yoga','One 60-min massage or float','Bring a friend once a month']],
+];
+
+/* ---------- Page wiring ---------- */
+const tel = p => 'tel:' + p.replace(/[^\d+]/g, '');
+const links = { book: SITE.bookingUrl, tel: tel(SITE.phone), email: 'mailto:' + SITE.email };
+document.querySelectorAll('[data-fill]').forEach(el => { el.textContent = SITE[el.dataset.fill] || ''; });
+document.querySelectorAll('[data-link]').forEach(el => { el.href = links[el.dataset.link]; });
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('hours').innerHTML = SITE.hours.map(([d, t]) => `${d}<br>${t}`).join('<br>');
+document.getElementById('hero-img').src = U('1616940779493-6958fbd615fe', 1600);
+document.getElementById('visit-img').src = U('1515377905703-c4788e51af15', 900);
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const catsEl = document.getElementById('cats');
+MENU.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'cat'; b.type = 'button';
+  b.innerHTML = `<img loading="lazy" src="${U(c.card, 700)}" alt=""><span><strong>${c.tab}</strong><em>from ${c.from}</em></span>`;
+  b.setAttribute('aria-label', `${c.tab}, from ${c.from}. Show prices`);
+  b.onclick = () => { select(i); document.getElementById('menu').scrollIntoView({block:'start'}); };
+  catsEl.append(b);
+});
+{ /* Memberships card, sixth in the grid */
+  const a = document.createElement('a');
+  a.className = 'cat'; a.href = '#memberships';
+  a.innerHTML = `<img loading="lazy" src="${U('1761971975724-31001b4de0bf', 700)}" alt=""><span><strong>Memberships</strong><em>from $99/mo</em></span>`;
+  catsEl.append(a);
+}
+
+const list = document.querySelector('.tabs'), panel = document.getElementById('panel');
+const tabs = MENU.map((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab-' + c.id; b.setAttribute('aria-controls', 'panel');
+  b.textContent = c.tab;
+  b.onclick = () => select(i);
+  b.onkeydown = e => {
+    const d = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[e.key];
+    if (d) { e.preventDefault(); const n = (i + d + MENU.length) % MENU.length; select(n); tabs[n].focus(); }
+  };
+  list.append(b); return b;
+});
+const priceRows = p => `<div class="prices">${p.map(([l, v]) => `<div>${l ? `<span>${esc(l)}</span>` : ''}<b>${esc(v)}</b></div>`).join('')}</div>`;
+function select(i) {
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+  list.scrollLeft = Math.max(0, tabs[i].offsetLeft - list.offsetLeft - 24);
+  panel.setAttribute('aria-labelledby', tabs[i].id);
+  const c = MENU[i];
+  let html = `<div class="panel-intro"><img src="${U(c.img, 900)}" alt="${esc(c.alt)}"><div><h3>${esc(c.title)}</h3><p>${esc(c.intro)}</p><a class="call" href="${links.tel}">Questions? Call ${SITE.phone}</a></div></div>`;
+  html += `<ul class="list">${c.items.map(([n, d, p]) => `<li class="item"><h4>${esc(n)}</h4>${priceRows(p)}<p>${esc(d)}</p></li>`).join('')}</ul>`;
+  if (c.extras) html += `<div class="extras"><h4>${esc(c.extras.title)}</h4><div class="chips">${c.extras.rows.map(([n, v]) => `<div><span>${esc(n)}</span><b>${v}</b></div>`).join('')}</div></div>`;
+  panel.innerHTML = html;
+}
+select(0);
+
+document.getElementById('tiers').innerHTML = TIERS.map(([n, amt, per, inc], k) =>
+  `<div class="tier${k === 1 ? ' feature' : ''}"><span class="len">${k === 1 ? 'Most popular' : 'Monthly plan'}</span><h4>${n}</h4><span class="amt">${amt} <small>${per}</small></span><span class="plus">Includes</span><ul>${inc.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn${k === 1 ? ' light' : ' ghost'}" data-link="book" href="${links.book}">Join ${n}</a></div>`).join('');
+
+const menu = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+const closeMenu = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); menu.textContent = 'Menu'; };
+menu.onclick = () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
+
+const form = document.getElementById('contact'), status = form.querySelector('.status');
+form.onsubmit = e => {
+  e.preventDefault(); status.hidden = false;
+  if (!form.checkValidity()) { status.textContent = 'Please add your name, a valid email, and a message.'; form.querySelector(':invalid').focus(); return; }
+  status.textContent = 'Demo only: this form is not connected, so nothing was sent.';
+};
+</script>
+</body>
+</html>

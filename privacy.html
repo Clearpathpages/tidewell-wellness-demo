@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keep noindex until the owner approves launch. publish.sh refuses to publish without it. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Privacy | Tidewell Wellness Center (sample site)</title>
+<meta name="description" content="Design concept for review. Not the official website.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Same tokens as index.html: change both pages together. */
+:root{
+  --brand:#2c6e6f; --brand-deep:#123b3d; --tint:#eef0e9; --paper:#f9f8f4; --ink:#172322;
+  --muted:#56625f; --line:#dfe3db; --accent:#a75d36; --accent-soft:#f5e5da; --accent-ink:#7a4123;
+  --on-dark:#d3e0dd;
+  --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  --gutter:clamp(16px,5vw,64px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter)}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em;color:var(--brand-deep)}
+h1{font-size:clamp(44px,6vw,72px)}
+h2{font-size:clamp(28px,3vw,34px);margin-top:44px}
+p,ul{margin:14px 0 0}
+li{margin-bottom:6px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--brand);color:#fff;font:500 15px var(--sans);text-decoration:none;border:1.5px solid var(--brand)}
+.btn:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
+
+.demo-banner{background:#7e2b45;color:#fff;font-size:13px;line-height:1.4;text-align:center;padding:8px 16px}
+.demo-banner b{display:inline-block;background:#fff;color:#7e2b45;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+header{background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo .wordmark{font:500 32px/1 var(--serif);color:var(--brand-deep)}
+.logo small{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-top:5px}
+
+main{padding-block:clamp(48px,7vw,96px)}
+.doc{max-width:760px}
+.updated{color:var(--muted);margin-top:16px}
+.note{margin-top:28px;padding:14px 16px;background:var(--accent-soft);color:var(--accent-ink);border-radius:10px;font-size:15.5px;font-weight:500}
+.contact{margin-top:14px;padding:22px 24px;background:var(--tint);border-radius:16px}
+.contact p:first-child{margin-top:0}
+.contact a{white-space:nowrap}
+
+.site-foot{background:var(--brand-deep);color:var(--on-dark);padding-block:44px;font-size:15px}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center}
+.foot-row .wordmark{font:500 28px var(--serif);color:#fff}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{color:#fff;padding:10px 0}
+.foot-links a[aria-current]{text-decoration-thickness:2px}
+.credit{font-size:13px;margin-top:10px;opacity:.8}
+.demo-note{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600;color:#fff}
+@media (max-width:980px){.bar{height:70px}.logo .wordmark{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="demo-banner" role="note"><b>Demo only</b> Sample website by ClearpathUI. Tidewell Wellness Center is a fictional business: names, contact details and reviews are made up, and photos are stock.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Tidewell Wellness Center home"><span class="wordmark">Tidewell</span><small>Wellness Center</small></a>
+    <a class="btn" href="index.html">Back to the site</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap doc">
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy notice</h1>
+    <p class="updated">Last updated: December 4, 2026</p>
+    <p class="note">Sample notice written for this design concept. It describes how this page works today. The owner should review it, and have it checked if needed, before it goes on the real site.</p>
+
+    <h2>Who we are</h2>
+    <p>This is a sample website for Tidewell Wellness Center, a fictional business created by ClearpathUI to show design work. In this notice, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean Tidewell Wellness Center.</p>
+
+    <h2>What this website collects</h2>
+    <ul>
+      <li><strong>Contact form.</strong> If you send a question, the form asks for your name, email address and message. We use them only to reply to you. In this design concept the form is not connected, so nothing you type is sent or stored.</li>
+      <li><strong>Calls, texts and email.</strong> If you call, text or email us, we receive your phone number or email address and what you tell us, and use it to answer you and manage your appointment.</li>
+      <li><strong>No accounts, no tracking.</strong> This website has no sign-in, does not set its own cookies, and does not use analytics or advertising trackers.</li>
+    </ul>
+
+    <h2>Booking and payments</h2>
+    <p>On this sample site, &ldquo;Book&rdquo; buttons open the contact form, which is not connected. On a real site they would open the center&rsquo;s booking provider, which collects the details it needs under its own privacy policy.</p>
+
+    <h2>Services this website loads</h2>
+    <p>To show this page, your browser connects to a few outside services. Like any website, they receive your IP address and basic browser information when they send their files:</p>
+    <ul>
+      <li><strong>Google Fonts</strong> for the typefaces (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>).</li>
+      <li><strong>Unsplash</strong> for the photos (<a href="https://unsplash.com/privacy" target="_blank" rel="noopener">Unsplash privacy policy</a>).</li>
+    </ul>
+    
+
+    <h2>Sharing your information</h2>
+    <p>We do not sell your personal information. We share it only with the services above as needed to run this website and your bookings, or when the law requires it.</p>
+
+    <h2>Your choices</h2>
+    <p>You can ask us what information we have about you, or ask us to correct or delete it. Contact us using the details below.</p>
+
+    <h2>Children</h2>
+    <p>This website is not directed at children under 13, and we do not knowingly collect their information online.</p>
+
+    <h2>Changes to this notice</h2>
+    <p>If we change this notice, we will update the date at the top of this page.</p>
+
+    <h2>Contact us</h2>
+    <div class="contact">
+      <p>Tidewell Wellness Center (fictional)<br>450 Sample Way, Suite 2<br>Fort Lauderdale, FL 33301</p>
+      <p>Email: <a href="mailto:hello@example.com">hello@example.com</a><br>Phone: <a href="tel:9545550164">(954) 555-0164</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="wordmark">Tidewell</span>
+      <div class="foot-links">
+        <a href="index.html#menu">Services &amp; prices</a><a href="index.html#memberships">Memberships</a><a href="index.html#faq">FAQ</a><a href="index.html#visit">Visit</a><a href="privacy.html" aria-current="page">Privacy</a><a href="index.html#contact">Book</a>
+      </div>
+    </div>
+    <p class="credit">&copy; <span id="year">2026</span> Tidewell Wellness Center (fictional business). Sample site <a href="https://www.clearpathui.com/" target="_blank" rel="noopener">designed by ClearpathUI</a>.</p>
+    <!-- Required on every demo until the owner approves launch. -->
+    <p class="demo-note">Design concept for review. Not the official website.</p>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
